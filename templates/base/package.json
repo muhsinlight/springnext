@@ -1,0 +1,10 @@
+{
+  "name": "springnext-app",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "serve": "node scripts/dev.mjs",
+    "dev:local": "node scripts/dev.mjs --local",
+    "dev:docker": "node scripts/dev.mjs --docker"
+  }
+}

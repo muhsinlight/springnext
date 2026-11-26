@@ -1,0 +1,56 @@
+{
+  "name": "springnext",
+  "version": "1.0.0",
+  "description": "Spring Boot project starter with Next.js, React or Vue and PostgreSQL",
+  "type": "module",
+  "bin": {
+    "springnext": "./bin/springnext.js",
+    "sn": "./bin/springnext.js"
+  },
+  "scripts": {
+    "build": "node --check bin/springnext.js",
+    "dev": "node bin/springnext.js",
+    "test": "node --test test/init.test.js"
+  },
+  "keywords": [
+    "spring-boot",
+    "nextjs",
+    "react",
+    "vue",
+    "typescript",
+    "jwt",
+    "postgresql",
+    "flyway",
+    "java",
+    "fullstack",
+    "cli"
+  ],
+  "author": "Takuma",
+  "license": "MIT",
+  "files": [
+    "bin",
+    "docs/demo.gif",
+    "templates/base/.env.example",
+    "templates/base/AGENTS.md",
+    "templates/base/compose.yaml",
+    "templates/base/gitignore.template",
+    "templates/base/package.json",
+    "templates/base/scripts",
+    "templates/base/backend/pom.xml",
+    "templates/base/backend/mvnw",
+    "templates/base/backend/mvnw.cmd",
+    "templates/base/backend/.mvn",
+    "templates/base/backend/src",
+    "templates/base/frontend/package.json",
+    "templates/base/frontend/pnpm-lock.template.yaml",
+    "templates/base/frontend/tsconfig.json",
+    "templates/base/frontend/src",
+    "templates/variants/*/package.json",
+    "templates/variants/*/tsconfig.json",
+    "templates/variants/*/vite.config.ts",
+    "templates/variants/*/index.html",
+    "templates/variants/*/pnpm-lock.template.yaml",
+    "templates/variants/*/src"
+  ],
+  "engines": { "node": ">=22.12.0" }
+}
