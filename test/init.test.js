@@ -1,13 +1,30 @@
 ﻿import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { constants } from 'node:fs';
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { loadEnvFile } from '../templates/base/scripts/dev.mjs';
 
 const cli = fileURLToPath(new URL('../bin/springnext.js', import.meta.url));
+
+test('env values lose only matching outer quotes', async t => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'springnext-env-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const file = path.join(cwd, '.env');
+  await writeFile(file, [
+    'DB_PASSWORD="a=b#c"',
+    "DB_USERNAME=' my user '",
+    'EMPTY=""',
+    'PLAIN=value',
+    'PARTIAL="unfinished',
+  ].join('\r\n'));
+  assert.deepEqual(await loadEnvFile(file), {
+    DB_PASSWORD: 'a=b#c', DB_USERNAME: ' my user ', EMPTY: '', PLAIN: 'value', PARTIAL: '"unfinished',
+  });
+});
 
 test('init creates an isolated project and preserves existing projects', async t => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'springnext-'));

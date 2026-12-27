@@ -145,7 +145,9 @@ export async function loadEnvFile(filePath) {
     if (!line || line.startsWith('#')) continue;
     const eq = line.indexOf('=');
     if (eq === -1) continue;
-    values[line.slice(0, eq).trim()] = line.slice(eq + 1).trim();
+    const value = line.slice(eq + 1).trim();
+    const quoted = value.length >= 2 && (value[0] === '"' || value[0] === "'") && value.at(-1) === value[0];
+    values[line.slice(0, eq).trim()] = quoted ? value.slice(1, -1) : value;
   }
   return values;
 }
